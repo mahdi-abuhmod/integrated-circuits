@@ -1,0 +1,51 @@
+*** SPICE deck for cell 1232703_FLIPFLOP{sch} from library 1232703_FLIPFLOP
+*** Created on Mon Dec 09, 2024 22:52:15
+*** Last revised on Fri Dec 13, 2024 20:51:00
+*** Written on Mon Jun 15, 2026 21:49:01 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+*CMOS/BULK-NWELL (PRELIMINARY PARAMETERS)
+.options reltol=0.01 abstol=500p vntol=500u
+.include C5_models.txt
+
+*** SUBCIRCUIT Homework3__Inv FROM CELL Inv{sch}
+.SUBCKT Homework3__Inv A Y
+** GLOBAL gnd
+** GLOBAL vdd
+Mnmos@0 Y A gnd gnd NMOS L=0.6U W=1.5U
+Mpmos@0 vdd A Y vdd PMOS L=0.6U W=3U
+
+* Spice Code nodes in cell cell 'Inv{sch}'
+.ENDS Homework3__Inv
+
+.global gnd vdd
+
+*** TOP LEVEL CELL: FlipFlop{sch}
+Mnmos@0 net@6 net@8 net@15 gnd NMOS L=0.6U W=1.5U
+Mnmos@1 net@6 clock net@4 gnd NMOS L=0.6U W=1.5U
+Mnmos@2 gnd net@19 net@4 gnd NMOS L=0.6U W=1.5U
+Mnmos@3 net@34 clock net@57 gnd NMOS L=0.6U W=1.5U
+Mnmos@4 net@34 net@40 net@42 gnd NMOS L=0.6U W=1.5U
+Mnmos@5 gnd net@32 net@42 gnd NMOS L=0.6U W=1.5U
+Mpmos@0 net@15 clock net@6 vdd PMOS L=0.6U W=3U
+Mpmos@1 net@14 net@8 net@6 vdd PMOS L=0.6U W=3U
+Mpmos@2 net@14 net@19 vdd vdd PMOS L=0.6U W=3U
+Mpmos@3 net@57 net@40 net@34 vdd PMOS L=0.6U W=3U
+Mpmos@4 net@56 clock net@34 vdd PMOS L=0.6U W=3U
+Mpmos@5 net@56 net@32 vdd vdd PMOS L=0.6U W=3U
+XInv@0 clock net@8 Homework3__Inv
+XInv@1 net@6 net@19 Homework3__Inv
+XInv@2 Din net@15 Homework3__Inv
+XInv@4 clock net@40 Homework3__Inv
+XInv@5 net@34 net@32 Homework3__Inv
+XInv@6 net@19 net@57 Homework3__Inv
+XInv@7 net@34 Dout Homework3__Inv
+
+* Spice Code nodes in cell cell 'FlipFlop{sch}'
+Vdd Vdd 0 DC 5
+Vclock clock 0 DC 0V PULSE 0 5 10n 1n 1n 50n 100n
+Vdin Din 0 DC 0V pwl 10ns 0 20ns 5 50ns 5 60ns 0 90n 0 100n 5 130n 5 140n 0 170n 0 180n 5
+.measure tran tf trig v(Dout) val=4.5 fall=1 targ v(Dout) val=0.5 fall=1
+.measure tran tr trig v(Dout) val=0.5 rise=1 targ v(Dout) val=4.5 rise=1
+.tran 1n 200n
+.END

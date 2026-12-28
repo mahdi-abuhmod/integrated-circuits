@@ -1,0 +1,42 @@
+*** SPICE deck for cell 1232703_LATCH{lay} from library 1232703_LATCH
+*** Created on Fri Dec 13, 2024 17:26:04
+*** Last revised on Fri Dec 13, 2024 20:45:01
+*** Written on Mon Jun 15, 2026 22:40:02 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+*CMOS/BULK-NWELL (PRELIMINARY PARAMETERS)
+.options reltol=0.01 abstol=500p vntol=500u
+.include C5_models.txt
+.MODEL N NMOS LEVEL=1
++KP=60E-6 VTO=0.7 GAMMA=0.3 LAMBDA=0.05 PHI=0.6
++LD=0.4E-6 TOX=40E-9 CGSO=2.0E-10 CGDO=2.0E-10 CJ=.2MF/M^2
+.MODEL P PMOS LEVEL=1
++KP=20E-6 VTO=0.7 GAMMA=0.4 LAMBDA=0.05 PHI=0.6
++LD=0.6E-6 TOX=40E-9 CGSO=3.0E-10 CGDO=3.0E-10 CJ=.2MF/M^2
+.MODEL DIFFCAP D CJO=.2MF/M^2
+
+*** TOP LEVEL CELL: HighLatch{lay}
+Mnmos@0 gnd Din net@1 gnd_1 NMOS L=0.6U W=3U AS=6.75P AD=32.67P PS=10.5U PD=43.62U
+Mnmos@1 gnd net@2 net@13 gnd_1 NMOS L=0.6U W=3U AS=6.75P AD=32.67P PS=10.5U PD=43.62U
+Mnmos@2 net@1 clock net@2 gnd_1 NMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mnmos@3 gnd clock net@5 gnd_1 NMOS L=0.6U W=3U AS=6.75P AD=32.67P PS=10.5U PD=43.62U
+Mnmos@4 net@2 net@5 net@95 gnd_1 NMOS L=0.6U W=3U AS=2.25P AD=6.75P PS=4.5U PD=10.5U
+Mnmos@5 net@95 net@13 gnd gnd_1 NMOS L=0.6U W=3U AS=32.67P AD=2.25P PS=43.62U PD=4.5U
+Mnmos@6 gnd net@2 Dout gnd_1 NMOS L=0.6U W=3U AS=6.75P AD=32.67P PS=10.5U PD=43.62U
+Mpmos@0 vdd Din net@1 vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=38.475P PS=10.5U PD=51.15U
+Mpmos@1 vdd net@2 net@13 vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=38.475P PS=10.5U PD=51.15U
+Mpmos@2 net@1 net@5 net@2 vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mpmos@3 vdd clock net@5 vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=38.475P PS=10.5U PD=51.15U
+Mpmos@4 net@2 clock net@31 vdd_1 PMOS L=0.6U W=3U AS=1.868P AD=6.75P PS=4.35U PD=10.5U
+Mpmos@5 net@31 net@13 net@30 vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=1.868P PS=10.5U PD=4.35U
+Mpmos@6 vdd net@2 Dout vdd_1 PMOS L=0.6U W=3U AS=6.75P AD=38.475P PS=10.5U PD=51.15U
+
+* Spice Code nodes in cell cell 'HighLatch{lay}'
+Vdd Vdd 0 DC 5
+VGnd Gnd 0 DC 0V
+Vclock clock 0 DC 0V PULSE 0 5 10n 1n 1n 50n 100n
+Vdin Din 0 DC 0V pwl 10ns 0 20ns 5 50ns 5 60ns 0 90n 0 100n 5 130n 5 140n 0 170n 0 180n 5
+.measure tran tf trig v(Dout) val=4.5 fall=1 targ v(Dout) val=0.5 fall=1
+.measure tran tr trig v(Dout) val=0.5 rise=1 targ v(Dout) val=4.5 rise=1
+.tran 1n 200n
+.END

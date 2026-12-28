@@ -1,0 +1,54 @@
+*** SPICE deck for cell 1232703_FLIPFLOP{lay} from library 1232703_FLIPFLOP
+*** Created on Fri Dec 13, 2024 17:48:35
+*** Last revised on Mon Jun 15, 2026 20:56:39
+*** Written on Mon Jun 15, 2026 22:42:44 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+*CMOS/BULK-NWELL (PRELIMINARY PARAMETERS)
+.options reltol=0.01 abstol=500p vntol=500u
+.include C5_models.txt
+.MODEL N NMOS LEVEL=1
++KP=60E-6 VTO=0.7 GAMMA=0.3 LAMBDA=0.05 PHI=0.6
++LD=0.4E-6 TOX=40E-9 CGSO=2.0E-10 CGDO=2.0E-10 CJ=.2MF/M^2
+.MODEL P PMOS LEVEL=1
++KP=20E-6 VTO=0.7 GAMMA=0.4 LAMBDA=0.05 PHI=0.6
++LD=0.6E-6 TOX=40E-9 CGSO=3.0E-10 CGDO=3.0E-10 CJ=.2MF/M^2
+.MODEL DIFFCAP D CJO=.2MF/M^2
+
+*** TOP LEVEL CELL: FlipFlop{lay}
+Mnmos@0 gnd Din net@1 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@1 gnd net@3 net@12 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@2 net@1 net@60 net@3 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mnmos@3 gnd clock net@60 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@4 net@3 clock net@7 gnd_2 NMOS L=0.6U W=3U AS=2.25P AD=6.75P PS=4.5U PD=10.5U
+Mnmos@5 net@7 net@12 gnd gnd_2 NMOS L=0.6U W=3U AS=34.05P AD=2.25P PS=45.233U PD=4.5U
+Mnmos@7 gnd net@12 net@129 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@8 gnd net@131 net@138 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@9 net@129 clock net@131 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mnmos@10 gnd clock net@130 gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mnmos@11 net@131 net@130 net@254 gnd_2 NMOS L=0.6U W=3U AS=2.25P AD=6.75P PS=4.5U PD=10.5U
+Mnmos@12 net@254 net@138 gnd gnd_2 NMOS L=0.6U W=3U AS=34.05P AD=2.25P PS=45.233U PD=4.5U
+Mnmos@13 gnd net@131 Dout gnd_2 NMOS L=0.6U W=3U AS=6.75P AD=34.05P PS=10.5U PD=45.233U
+Mpmos@0 vdd Din net@1 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@1 vdd net@3 net@12 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@2 net@1 clock net@3 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mpmos@3 vdd clock net@60 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@4 net@3 net@60 net@126 vdd_2 PMOS L=0.6U W=3U AS=1.868P AD=6.75P PS=4.35U PD=10.5U
+Mpmos@5 net@126 net@12 net@125 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=1.868P PS=10.5U PD=4.35U
+Mpmos@7 vdd net@12 net@129 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@8 vdd net@131 net@138 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@9 net@129 net@130 net@131 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=6.75P PS=10.5U PD=10.5U
+Mpmos@10 vdd clock net@130 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+Mpmos@11 net@131 clock net@187 vdd_2 PMOS L=0.6U W=3U AS=1.868P AD=6.75P PS=4.35U PD=10.5U
+Mpmos@12 net@187 net@138 net@186 vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=1.868P PS=10.5U PD=4.35U
+Mpmos@13 vdd net@131 Dout vdd_2 PMOS L=0.6U W=3U AS=6.75P AD=41.079P PS=10.5U PD=54.3U
+
+* Spice Code nodes in cell cell 'FlipFlop{lay}'
+Vdd Vdd 0 DC 5
+VGnd Gnd 0 DC 0V
+Vclock clock 0 DC 0V PULSE 0 5 10n 1n 1n 50n 100n
+Vdin Din 0 DC 0V pwl 10ns 0 20ns 5 50ns 5 60ns 0 90n 0 100n 5 130n 5 140n 0 170n 0 180n 5
+.measure tran tf trig v(Dout) val=4.5 fall=1 targ v(Dout) val=0.5 fall=1
+.measure tran tr trig v(Dout) val=0.5 rise=1 targ v(Dout) val=4.5 rise=1
+.tran 1n 200n
+.END

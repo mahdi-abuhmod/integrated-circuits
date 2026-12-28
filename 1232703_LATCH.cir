@@ -1,0 +1,42 @@
+*** SPICE deck for cell 1232703_LATCH{sch} from library 1232703_LATCH
+*** Created on Mon Dec 09, 2024 22:49:29
+*** Last revised on Mon Jun 15, 2026 21:01:26
+*** Written on Mon Jun 15, 2026 21:02:33 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+*CMOS/BULK-NWELL (PRELIMINARY PARAMETERS)
+.options reltol=0.01 abstol=500p vntol=500u
+.include C5_models.txt
+
+*** SUBCIRCUIT Homework3__Inv FROM CELL Inv{sch}
+.SUBCKT Homework3__Inv A Y
+** GLOBAL gnd
+** GLOBAL vdd
+Mnmos@0 Y A gnd gnd NMOS L=0.6U W=1.5U
+Mpmos@0 vdd A Y vdd PMOS L=0.6U W=3U
+
+* Spice Code nodes in cell cell 'Inv{sch}'
+.ENDS Homework3__Inv
+
+.global gnd vdd
+
+*** TOP LEVEL CELL: HighLatch{sch}
+Mnmos@0 net@2 clock net@7 gnd NMOS L=0.6U W=1.5U
+Mnmos@1 net@2 net@0 net@26 gnd NMOS L=0.6U W=1.5U
+Mnmos@2 gnd net@11 net@26 gnd NMOS L=0.6U W=1.5U
+Mpmos@0 net@7 net@0 net@2 vdd PMOS L=0.6U W=3U
+Mpmos@1 net@6 clock net@2 vdd PMOS L=0.6U W=0.6U
+Mpmos@2 net@6 net@11 vdd vdd PMOS L=0.6U W=0.6U
+XInv@0 clock net@0 Homework3__Inv
+XInv@1 net@2 net@11 Homework3__Inv
+XInv@2 Din net@7 Homework3__Inv
+XInv@3 net@2 Dout Homework3__Inv
+
+* Spice Code nodes in cell cell 'HighLatch{sch}'
+VDD_SUPPLY vdd 0 DC 5
+Vclock clock 0 DC 0V PULSE 0 5 10n 1n 1n 50n 100n
+Vdin Din 0 DC 0V pwl 10ns 0 20ns 5 50ns 5 60ns 0 90n 0 100n 5 130n 5 140n 0 170n 0 180n 5
+.measure tran tf trig v(Dout) val=4.5 fall=1 targ v(Dout) val=0.5 fall=1
+.measure tran tr trig v(Dout) val=0.5 rise=1 targ v(Dout) val=4.5 rise=1
+.tran 1n 200n
+.END
